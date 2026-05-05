@@ -1,0 +1,75 @@
+.login-page {
+  position: relative;
+  padding-top: 360px;
+}
+
+.login-page .card-login {
+  position: absolute;
+  top: -110px;
+  height: 471px;
+  width: 100%;
+  border-radius: 16px;
+  border: 1px solid rgba(239, 82, 34, 0.6);
+  background: #fff;
+  outline: 6px solid rgba(170, 46, 8, 0.063);
+}
+
+/* form login -> Tabs */
+.form-login .ant-tabs-tab:not(.ant-tabs-tab-active) img {
+  filter: grayscale(1);
+}
+
+/* form login -> Input */
+.form-login .ant-input-affix-wrapper img {
+  filter: grayscale(100%);
+}
+
+.form-login .ant-input-affix-wrapper:focus-within img {
+  filter: grayscale(0%);
+}
+
+/* helper error */
+.ant-form-item-explain-error {
+  font-size: 14px;
+  padding: 5px 0;
+}
+
+.button-default {
+  background: rgba(239, 82, 34, 0.15);
+  color: #ef5222;
+  border: none;
+  padding: 0 20px;
+}
+
+.button-default.active {
+  background: #f2754e;
+  color: #fff;
+}
+.button-default:hover {
+  background: #f2754e;
+  color: #fff;
+}
+
+.ant-btn-primary:focus,
+.ant-btn-primary:hover {
+  background-color: rgba(239, 82, 34, 0.8) !important;
+  border: 1px solid rgba(239, 82, 34, 0.8) !important;
+  color: #fff;
+}
+
+.ant-btn-primary {
+  background-color: #ef5222 !important;
+  color: #fff;
+  border: 1px solid #ef5222 !important;
+}
+
+/* input */
+.input-login-form,
+.input-login-form:focus,
+.input-login-form:active {
+  border-radius: 6px !important;
+  height: 40px !important;
+  text-align: center;
+  border: 1px solid rgba(239, 82, 34, 0.3) !important;
+  background: rgba(239, 82, 34, 0.05);
+}

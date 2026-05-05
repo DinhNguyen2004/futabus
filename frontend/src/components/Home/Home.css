@@ -1,0 +1,84 @@
+.home-search {
+  top: -80px;
+  left: 0;
+  right: 0;
+}
+
+.card-box-shadown {
+  box-shadow:
+    0 3px 6px rgba(0, 0, 0, 0.16),
+    0 3px 6px rgba(0, 0, 0, 0.2);
+}
+
+.search-form {
+  max-width: 1128px;
+  background: #fff;
+  border: 1px solid rgba(239, 82, 34, 0.6);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  outline: 8px solid rgba(170, 46, 8, 0.1);
+}
+
+.input-search,
+.ant-select {
+  border: 1px solid #dde2e8;
+  padding: 12px 20px;
+  border-radius: 8px;
+  height: 67px;
+}
+
+.switch-location {
+  position: absolute;
+  z-index: 10;
+  cursor: pointer;
+  -o-object-fit: contain;
+  object-fit: contain;
+  transition: 0.3s;
+  transform: rotate(0deg);
+}
+
+.switch-location:hover {
+  transform: rotate(180deg);
+}
+
+/* Radio */
+.ant-radio-label {
+  font-size: 15px;
+}
+
+/* Select  */
+.ant-select-content-has-value {
+  font-size: 18px;
+}
+
+/* Popover */
+.ant-popover-content {
+  width: 400px;
+  padding: 12px 0 !important;
+}
+
+.ant-popover-container {
+  padding: 0px !important;
+}
+
+/* Custom focus */
+.input-focus-custom {
+  outline: 3px solid rgba(242, 117, 78, 0.2);
+  border: 1px solid rgba(242, 117, 78, 0.7) !important;
+}
+
+/* Recent Card */
+.recent-search-card {
+  height: 64px;
+  background: #f9f9fa;
+  border: 1px solid #dde2e8;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+
+/* FeaturedOver */
+.home-title {
+  font-weight: 600;
+  font-size: 28px;
+  line-height: 33px;
+}

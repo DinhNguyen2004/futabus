@@ -1,0 +1,30 @@
+.tab-action-btns {
+  width: 100%;
+}
+
+.tab-action-btns .ant-tabs-nav {
+  margin-left: 1rem;
+}
+
+.tab-action-btns .ant-tabs-nav::before {
+  border-bottom: none;
+}
+
+.tab-action-btns .ant-tabs-tab {
+  padding: 0 0 4px;
+}
+
+/* btn */
+.button-default {
+  background: rgba(239, 82, 34, 0.15);
+  color: #ef5222;
+  border: none;
+  padding: 0 20px;
+}
+
+.ant-btn-round {
+  height: 32px;
+  padding: 4px 16px;
+  font-size: 14px;
+  border-radius: 32px;
+}

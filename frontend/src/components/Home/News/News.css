@@ -1,0 +1,17 @@
+.ant-image {
+  position: relative;
+  display: inline-block;
+}
+
+.ant-image-img {
+  width: 100%;
+  height: auto;
+  vertical-align: middle;
+}
+
+.line_clamp {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}

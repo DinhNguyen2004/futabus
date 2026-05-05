@@ -1,0 +1,17 @@
+::-webkit-scrollbar-thumb {
+  background: #dfe3e4;
+  border-radius: 32px;
+  border: 4px solid transparent;
+  min-height: 50px;
+}
+
+.line_clamp {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.line_clamp.clamp_3 {
+  -webkit-line-clamp: 3;
+}

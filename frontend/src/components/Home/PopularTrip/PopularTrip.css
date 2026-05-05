@@ -1,0 +1,40 @@
+.popular-route-card {
+  border-radius: 12px;
+  width: 360px;
+  min-width: 290px;
+  background: #fff;
+  border: 1px solid rgba(192, 198, 204, 0.4);
+}
+@media (min-width: 1280px) {
+  .xl\:layout {
+    max-width: 1128px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+@media (min-width: 640px) {
+  .sm\:px-0 {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+}
+
+@media (min-width: 640px) {
+  .sm\:justify-between {
+    justify-content: space-between !important;
+  }
+}
+
+.layout {
+  max-width: 1128px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@media (max-width: 1080px) {
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}

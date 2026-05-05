@@ -1,0 +1,32 @@
+.content-editor h1,
+.content-editor h3,
+.content-editor p {
+  margin-bottom: 1rem;
+}
+
+.content-editor p {
+  font-weight: 500;
+  font-size: 15px;
+  position: relative;
+  word-wrap: break-word;
+}
+
+.ck-content {
+  text-align: justify;
+}
+
+@media (min-width: 768px) {
+  .h1,
+  h1 {
+    font-size: 2.25rem;
+    line-height: 2.5rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .h3,
+  h3 {
+    font-size: 1.5rem;
+    line-height: 2rem;
+  }
+}

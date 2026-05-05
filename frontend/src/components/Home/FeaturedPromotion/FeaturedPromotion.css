@@ -1,0 +1,50 @@
+@media (max-width: 1080px) {
+  .home-title {
+    font-size: 20px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .xl\:layout {
+    max-width: 1128px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+.card-box-shadown {
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.boxs-slider ul.slick-dots {
+  width: 100%;
+}
+
+.boxs-slider li.slick-active > .dots {
+  width: 1.75rem;
+  border-radius: 0.375rem;
+  background-color: #ef5222;
+}
+
+.boxs-slider li.slick-active {
+  margin-right: 1.25rem;
+}
+
+.boxs-slider .slick-dots li,
+.boxs-slider li .dots {
+  height: 0.625rem;
+  width: 0.625rem;
+}
+
+.boxs-slider li .dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 200px;
+  margin-top: 0.5rem;
+  border-radius: 9999px;
+  background-color: #e4e3e3;
+  font-size: 0;
+  width: 10px;
+  height: 10px;
+}
