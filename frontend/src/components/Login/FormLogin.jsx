@@ -1,21 +1,19 @@
 import { useState } from "react";
 import { Tabs, Form, Input, Button } from "antd";
 import authorizedAxiosInstance from "../../utils/authorizedAxios";
-import { useNavigate } from "react-router-dom";
+// import { useNavigate } from "react-router-dom";
 
 const FormLogin = () => {
   const [activeKey, setActiveKey] = useState("1");
-  const navigate = useNavigate();
+  // const navigate = useNavigate();
 
   const submitLogin = async (data) => {
-    console.log("submit login", data);
-    // console.log("Duong dan", authorizedAxiosInstance.defaults.baseURL);
-    const res = await authorizedAxiosInstance.post("/users/login", data);
-    console.log("response", res.data);
-
-    // Điều hướng home
-    navigate("/");
+    await authorizedAxiosInstance.post("/users/login", data);
+    // navigate("/"); Chỉ dùng khi đã xài authContext hoặc Redux để ...
+    location.href = "/";
   };
+
+  // const submitRegister = async (data) => {
 
   const onFinishFailed = (errorInfo) => {
     console.log("Failed:", errorInfo);

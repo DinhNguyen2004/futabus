@@ -1,28 +1,100 @@
-import React from "react";
-import { Dropdown, Space } from "antd";
+import React, { useState, useEffect } from "react";
+import authorizedAxiosInstance from "../../utils/authorizedAxios";
+import { Dropdown, message, Space } from "antd";
+import { handleLogoutAPI } from "../../apis";
+import { useNavigate } from "react-router-dom";
+const onClick = ({ key }) => {
+  message.info(`Click on item ${key}`);
+};
 
 const TopBar = () => {
-  // Later chua hoan thien
+  const [user, setUser] = useState(null);
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const res = await authorizedAxiosInstance.get("/access");
+        setUser(res.data);
+      } catch (error) {
+        // Chưa đăng nhập thì không làm gì cả
+        setUser(null);
+        throw error;
+      }
+    };
+
+    fetchData();
+  }, []);
+
+  const handleLogout = async () => {
+    await handleLogoutAPI();
+    setUser(null);
+    navigate("/dang-nhap");
+  };
   const items = [
     {
       key: "1",
-      label: (
-        <>
-          <img
-            src="https://futabus.vn/images/icons/vietnam.svg"
-            alt="language icon"
-            width={26}
-            height={26}
-          />
-          <span className="mx-[1/2rem] text-white uppercase">vi</span>
-        </>
+      icon: (
+        <img
+          src="https://futabus.vn/images/header/profile/futaPay.svg"
+          alt=""
+          width={26}
+          height={26}
+        />
       ),
-      extra: "⌘S",
+      label: "FutaPay",
     },
     {
       key: "2",
-      label: "VI",
-      extra: "⌘S",
+      icon: (
+        <img
+          src="https://futabus.vn/images/header/profile/Profile.svg"
+          alt=""
+          width={26}
+          height={26}
+        />
+      ),
+      label: "Thông tin tài khoản",
+    },
+    {
+      key: "3",
+      icon: (
+        <img
+          src="https://futabus.vn/images/header/profile/History.svg"
+          alt=""
+          width={26}
+          height={26}
+        />
+      ),
+      label: "Lịch sử mua vé",
+    },
+    {
+      key: "4",
+      icon: (
+        <img
+          src="https://futabus.vn/images/header/profile/Password.svg"
+          alt="reset password"
+          width={26}
+          height={26}
+        />
+      ),
+      label: "Đặt lại mật khẩu",
+    },
+    {
+      key: "5",
+      icon: (
+        <img
+          src="https://futabus.vn/images/header/profile/Logout.svg"
+          alt="exit login"
+          width={26}
+          height={26}
+        />
+      ),
+      label: (
+        <button onClick={handleLogout} className="w-full text-left">
+          Đăng xuất
+        </button>
+      ),
     },
   ];
 
@@ -84,20 +156,67 @@ const TopBar = () => {
 
       {/* Right Button */}
       <div className="mt-4 flex flex-1 justify-end">
-        <div className="flex items-start gap-4 text-center text-sm font-medium">
-          <a
-            className="flex h-8 w-44 cursor-pointer items-center gap-3 rounded-2xl bg-white p-2 text-black"
-            href="/dang-nhap"
-          >
-            <img
-              src="https://futabus.vn/images/icons/person.svg"
-              alt="person"
-              width={20}
-              height={20}
-            />
-            Đăng nhập/Đăng ký
-          </a>
-        </div>
+        {/* K có user */}
+        {!user ? (
+          <div className="flex items-start gap-4 text-center text-sm font-medium">
+            <a
+              className="flex h-8 w-44 cursor-pointer items-center gap-3 rounded-2xl bg-white p-2 text-black"
+              href="/dang-nhap"
+            >
+              <img
+                src="https://futabus.vn/images/icons/person.svg"
+                alt="person"
+                width={20}
+                height={20}
+              />
+              Đăng nhập/Đăng ký
+            </a>
+          </div>
+        ) : (
+          <div className="flex h-8 2lg:mr-1">
+            <Dropdown
+              menu={{ items, onClick }}
+              styles={{
+                root: {
+                  width: 240,
+                },
+              }}
+              popupRender={(menu) => (
+                <div
+                  style={{
+                    borderRadius: 16,
+                    padding: 8,
+                    background: "white",
+                    boxShadow: "0 4px 20px rgba(0,0,0,0.12)",
+                  }}
+                >
+                  {menu}
+                </div>
+              )}
+            >
+              <div
+                className="flex cursor-pointer items-center gap-4"
+                onClick={(e) => e.preventDefault()}
+              >
+                <div className="h-8 rounded-full">
+                  <img
+                    src="https://futabus.vn/_next/static/media/person.abc5e83c.svg"
+                    alt=""
+                    width={32}
+                    height={32}
+                  />
+                </div>
+                <span className="font-medium text-white">{user?.name}</span>
+                <img
+                  src="https://futabus.vn/images/icons/icon_form_droplist.svg"
+                  alt="icon_drop_list"
+                />
+              </div>
+            </Dropdown>
+          </div>
+        )}
+
+        {/* có user */}
       </div>
     </div>
   );
